@@ -1,0 +1,54 @@
+def show_balance(balance):
+    print(f"\nAvailable balance: Rs. {balance:.2f}")
+
+
+def withdraw(balance):
+    try:
+        amount = float(input("Enter withdrawal amount: Rs. "))
+        if amount <= 0:
+            print("Amount must be greater than zero.")
+        elif amount > balance:
+            print("Insufficient balance.")
+        else:
+            balance -= amount
+            print(f"Please collect Rs. {amount:.2f}")
+            print(f"Remaining balance: Rs. {balance:.2f}")
+    except ValueError:
+        print("Invalid amount. Please enter a number.")
+    return balance
+
+
+def main():
+    correct_pin = "1234"
+    balance = 10000.00
+    attempts = 0
+    print("===== WELCOME TO PYTHON ATM =====")
+    while attempts < 3:
+        pin = input("Enter your 4-digit PIN: ")
+        if pin == correct_pin:
+            print("PIN verified successfully.")
+            break
+        attempts += 1
+        print("Incorrect PIN. Attempts left:", 3 - attempts)
+    else:
+        print("Too many incorrect attempts. Program closed.")
+        return
+
+    while True:
+        print("\n1. Check Balance")
+        print("2. Withdraw Cash")
+        print("3. Exit")
+        choice = input("Select an option (1-3): ")
+        if choice == "1":
+            show_balance(balance)
+        elif choice == "2":
+            balance = withdraw(balance)
+        elif choice == "3":
+            print("Thank you for using Python ATM.")
+            break
+        else:
+            print("Invalid choice. Please select 1, 2 or 3.")
+
+
+if __name__ == "__main__":
+    main()
